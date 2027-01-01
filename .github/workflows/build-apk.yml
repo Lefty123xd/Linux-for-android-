@@ -1,11 +1,5 @@
 name: Build APK
 
-# Push your code (or just edit files in the GitHub web UI and commit) and
-# this builds a debug APK for you — no Android Studio, no local SDK, no
-# laptop needed. Download the result from the "Artifacts" section of the
-# finished run (Actions tab -> this workflow run -> Artifacts), all from
-# your phone's browser.
-
 on:
   push:
     branches: [ main ]
@@ -22,19 +16,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Set up Android SDK cmdline-tools
+        run: |
+          export ANDROID_SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
+          cd "$ANDROID_SDK_ROOT/cmdline-tools"
+          curl -fsSL -o cmdline-tools.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+          unzip -q cmdline-tools.zip
+          rm cmdline-tools.zip
+          mv cmdline-tools latest
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
-      - name: Install SDK platform, build-tools, NDK, CMake
+      - name: Accept licenses and install SDK components
         run: |
           yes | sdkmanager --licenses || true
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" "ndk;26.3.11579264" "cmake;3.22.1"
-
-      - uses: gradle/actions/setup-gradle@v4
-
-      - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: crostini-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "pla
