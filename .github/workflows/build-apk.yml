@@ -1,0 +1,40 @@
+name: Build APK
+
+# Push your code (or just edit files in the GitHub web UI and commit) and
+# this builds a debug APK for you — no Android Studio, no local SDK, no
+# laptop needed. Download the result from the "Artifacts" section of the
+# finished run (Actions tab -> this workflow run -> Artifacts), all from
+# your phone's browser.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform, build-tools, NDK, CMake
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" "ndk;26.3.11579264" "cmake;3.22.1"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crostini-debug-apk
+          path: app/build/outputs/apk/debug/*.apk

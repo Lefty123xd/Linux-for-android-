@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      No INSTALL_PACKAGES / device-admin / bootloader-related permissions here on
+      purpose. We never touch the bootloader, recovery, or system partition, so
+      there is nothing in this manifest that can trip Knox on its own — the only
+      sensitive step is calling `su`, which you already have via the kernel exploit.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".CrostiniApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Crostini"
+        android:extractNativeLibs="true"
+        android:largeHeap="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Crostini">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AppDrawerActivity"
+            android:exported="false"
+            android:label="@string/app_drawer_title" />
+
+        <activity
+            android:name=".SessionActivity"
+            android:exported="false"
+            android:label="@string/session_title"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <service
+            android:name=".RootfsInstallService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+</manifest>

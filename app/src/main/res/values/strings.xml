@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Crostini</string>
+    <string name="app_drawer_title">Linux Apps</string>
+    <string name="session_title">Session</string>
+
+    <string name="checking_root">Checking for root access…</string>
+    <string name="no_root_found">No root access found. Re-run your exploit, then reopen this app.</string>
+    <string name="rootfs_not_installed">Linux is not installed yet.</string>
+    <string name="rootfs_ready">Linux is installed and ready.</string>
+    <string name="install_linux">Install Linux</string>
+    <string name="open_app_drawer">Open Linux Apps</string>
+    <string name="installing_linux">Installing Linux…</string>
+    <string name="downloading_fmt">Downloading Linux (%1$d%%)</string>
+    <string name="extracting">Extracting…</string>
+    <string name="setting_up_mounts">Setting up filesystem…</string>
+    <string name="install_failed_fmt">Install failed: %1$s</string>
+    <string name="no_apps_found">No apps found yet — install a desktop app inside Linux first (e.g. via apk/apt), then reopen this list.</string>
+    <string name="launch_result_fmt">Launched %1$s (see Logcat for output — no display server yet)</string>
+</resources>
